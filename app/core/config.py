@@ -1,4 +1,4 @@
-"""Indstillinger og indlæsning af miljøvariabler."""
+"""Settings and loading of environment variables."""
 
 from enum import StrEnum
 from functools import lru_cache
@@ -6,11 +6,11 @@ from functools import lru_cache
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class CprPolitik(StrEnum):
-    """Hvad der sker, når der findes CPR-numre i en indsendt tekst."""
+class CprPolicy(StrEnum):
+    """What happens when CPR numbers are found in a submitted text."""
 
-    AFVIS = "afvis"
-    MASKER = "masker"
+    REJECT = "reject"
+    MASK = "mask"
 
 
 class Settings(BaseSettings):
@@ -24,33 +24,33 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://kle:kle@localhost:5432/kle"
     database_echo: bool = False
 
-    # KLE-datakilden
+    # KLE data source
     kle_base_url: str = "https://api.kle-online.dk"
-    kle_hent_timeout_sekunder: float = 120.0
+    kle_fetch_timeout_seconds: float = 120.0
 
-    # OpenAI / LLM-omrangering
+    # OpenAI / LLM re-ranking
     openai_api_key: str | None = None
     openai_base_url: str | None = None
     openai_model: str = "gpt-6-luna"
-    openai_timeout_sekunder: float = 30.0
-    llm_aktiveret: bool = True
+    openai_timeout_seconds: float = 30.0
+    llm_enabled: bool = True
 
-    # CPR-beskyttelse
-    cpr_politik: CprPolitik = CprPolitik.AFVIS
+    # CPR protection
+    cpr_policy: CprPolicy = CprPolicy.REJECT
 
-    # Grænser
-    maks_filstoerrelse_mb: int = 10
-    maks_tekstlaengde: int = 200_000
-    standard_antal_forslag: int = 5
-    maks_antal_forslag: int = 25
-    antal_kandidater: int = 40
+    # Limits
+    max_filesize_mb: int = 10
+    max_text_length: int = 200_000
+    standard_number_of_proposals: int = 5
+    max_number_of_proposals: int = 25
+    number_of_candidates: int = 40
 
     @property
-    def maks_filstoerrelse_bytes(self) -> int:
-        return self.maks_filstoerrelse_mb * 1024 * 1024
+    def max_filesize_bytes(self) -> int:
+        return self.max_filesize_mb * 1024 * 1024
 
 
 @lru_cache
-def hent_settings() -> Settings:
-    """Returnerer de cachede indstillinger."""
+def get_settings() -> Settings:
+    """Returns the cached settings."""
     return Settings()

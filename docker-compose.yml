@@ -25,8 +25,8 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6-luna}
-      CPR_POLITIK: ${CPR_POLITIK:-afvis}
-      MAKS_FILSTOERRELSE_MB: ${MAKS_FILSTOERRELSE_MB:-10}
+      CPR_POLICY: ${CPR_POLICY:-reject}
+      MAX_FILESIZE_MB: ${MAX_FILESIZE_MB:-10}
     ports:
       - "8000:8000"
     command: >

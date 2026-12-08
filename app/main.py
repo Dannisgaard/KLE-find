@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from app.core.config import hent_settings
+from app.core.config import get_settings
 from app.core.database import engine
 from app.core.exceptions import KleFindFejl
 
@@ -51,10 +51,10 @@ async def health() -> dict[str, str]:
 
 @app.get("/", tags=["drift"])
 async def rod() -> dict[str, str]:
-    indstillinger = hent_settings()
+    settings = get_settings()
     return {
         "navn": "KLE-Find",
         "version": "0.1.0",
-        "model": indstillinger.openai_model,
+        "model": settings.openai_model,
         "dokumentation": "/docs",
     }

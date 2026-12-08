@@ -10,14 +10,14 @@ from sqlalchemy.ext.asyncio import (
 )
 from sqlalchemy.orm import DeclarativeBase
 
-from app.core.config import hent_settings
+from app.core.config import get_settings
 
 
 class Base(DeclarativeBase):
     """Fælles baseklasse for alle SQLAlchemy-modeller."""
 
 
-_settings = hent_settings()
+_settings = get_settings()
 
 engine: AsyncEngine = create_async_engine(
     _settings.database_url,
