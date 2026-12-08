@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<KLE-Emneplan xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="stub.xsd">
+   <UdgivelsesDato>2026-11-01</UdgivelsesDato>
+   <Hovedgruppe>
+      <HovedgruppeNr>02</HovedgruppeNr>
+      <HovedgruppeTitel>Bygge og teknik</HovedgruppeTitel>
+      <HovedgruppeVejledning>
+         <VejledningTekst><p>Hovedgruppe 02 dækker sager om bygninger og teknik.</p></VejledningTekst>
+      </HovedgruppeVejledning>
+      <HovedgruppeAdministrativInfo>
+         <OprettetDato>2004-02-01</OprettetDato>
+         <RettetDato>2010-01-01</RettetDato>
+      </HovedgruppeAdministrativInfo>
+      <HovedgruppeFilter><FilterTitel>Plan og bygning</FilterTitel></HovedgruppeFilter>
+      <HovedgruppeStikord><Orden>1</Orden><Tekst>bygning</Tekst></HovedgruppeStikord>
+      <UUID>00000000-0000-0000-0000-000000000002</UUID>
+      <Gruppe>
+         <GruppeNr>02.02</GruppeNr>
+         <GruppeTitel>Byggesager</GruppeTitel>
+         <GruppeVejledning>
+            <VejledningTekst><p>Gruppen dækker byggesager.</p></VejledningTekst>
+         </GruppeVejledning>
+         <GruppeAdministrativInfo>
+            <OprettetDato>2004-02-01</OprettetDato>
+         </GruppeAdministrativInfo>
+         <GruppeFilter><FilterTitel>Plan og bygning</FilterTitel></GruppeFilter>
+         <GruppeRetskildeReference>
+            <RetskildeTitel>Byggeloven</RetskildeTitel>
+            <ParagrafEllerKapitel>§ 1</ParagrafEllerKapitel>
+            <RetsinfoAccessionsNr>A20000001</RetsinfoAccessionsNr>
+            <RetsinfoURL>https://www.retsinformation.dk/eli/accn/A20000001</RetsinfoURL>
+         </GruppeRetskildeReference>
+         <GruppeStikord><Orden>2</Orden><Tekst>sagsbehandling</Tekst></GruppeStikord>
+         <GruppeStikord><Orden>1</Orden><Tekst>byggesag</Tekst></GruppeStikord>
+         <Emne>
+            <EmneNr>02.02.00</EmneNr>
+            <EmneTitel>Byggetilladelse</EmneTitel>
+            <EmneVejledning>
+               <VejledningTekst>
+                  <p>Emnet dækker:</p>
+                  <p>
+                     <ul>
+                        <li>ansøgning om byggetilladelse</li>
+                        <li>tilladelse til carport &amp; udhus</li>
+                     </ul>
+                  </p>
+               </VejledningTekst>
+            </EmneVejledning>
+            <EmneRetskildeReference>
+               <RetskildeTitel>Byggeloven</RetskildeTitel>
+               <RetsinfoAccessionsNr>A20000001</RetsinfoAccessionsNr>
+               <RetsinfoURL>https://www.retsinformation.dk/eli/accn/A20000001</RetsinfoURL>
+            </EmneRetskildeReference>
+            <EmneAdministrativInfo>
+               <OprettetDato>2004-02-01</OprettetDato>
+               <RettetDato>2011-05-01</RettetDato>
+            </EmneAdministrativInfo>
+            <BevaringJaevnfoerArkivloven>K</BevaringJaevnfoerArkivloven>
+            <SletningJaevnfoerPersondataloven>P1825D</SletningJaevnfoerPersondataloven>
+            <EmneFilter>
+               <FilterTitel>Plan og bygning</FilterTitel>
+               <FilterTitel>Teknik</FilterTitel>
+            </EmneFilter>
+            <EmneStikord><Orden>2</Orden><Tekst>tilladelse</Tekst></EmneStikord>
+            <EmneStikord><Orden>1</Orden><Tekst>byggetilladelse</Tekst></EmneStikord>
+            <EmneOgHandlingsfacetStikord>
+               <Orden>1</Orden>
+               <Tekst>byggesag</Tekst>
+               <HandlingsfacetNr>A00</HandlingsfacetNr>
+            </EmneOgHandlingsfacetStikord>
+            <UUID>00000000-0000-0000-0000-000000000010</UUID>
+         </Emne>
+         <Emne>
+            <EmneNr>02.02.01</EmneNr>
+            <EmneTitel>Carport og skur</EmneTitel>
+            <EmneAdministrativInfo>
+               <OprettetDato>2009-03-01</OprettetDato>
+            </EmneAdministrativInfo>
+            <BevaringJaevnfoerArkivloven>B</BevaringJaevnfoerArkivloven>
+            <EmneFilter>
+               <FilterTitel>Plan og bygning</FilterTitel>
+            </EmneFilter>
+            <EmneStikord><Orden>1</Orden><Tekst>skur</Tekst></EmneStikord>
+            <UUID>00000000-0000-0000-0000-000000000011</UUID>
+         </Emne>
+      </Gruppe>
+   </Hovedgruppe>
+</KLE-Emneplan>

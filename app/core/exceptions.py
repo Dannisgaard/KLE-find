@@ -1,54 +1,65 @@
-"""Domænefejl og deres oversættelse til HTTP-statuskoder."""
+"""Domain errors and their translation to HTTP status codes.
+
+Class names and codes are in English. The messages are in Danish, because the
+people who read them are caseworkers.
+"""
 
 
-class KleFindFejl(Exception):
-    """Basisklasse for alle domænefejl i KLE-Find."""
+class KleFindError(Exception):
+    """Base class for all domain errors in KLE-Find."""
 
-    status_kode: int = 500
-    kode: str = "intern_fejl"
-
-
-class IkkeFundetFejl(KleFindFejl):
-    """Et KLE-element med det angivne nummer findes ikke."""
-
-    status_kode = 404
-    kode = "ikke_fundet"
+    status_code: int = 500
+    code: str = "internal_error"
 
 
-class CprFundetFejl(KleFindFejl):
-    """Teksten indeholder CPR-numre og må ikke sendes videre.
+class NotFoundError(KleFindError):
+    """No KLE element with the given number exists."""
 
-    Bærer kun antal og positioner — aldrig selve numrene.
+    status_code = 404
+    code = "not_found"
+
+
+class CprFoundError(KleFindError):
+    """The text contains CPR numbers and must not be sent on.
+
+    Carries only the count and the positions, never the numbers themselves.
     """
 
-    status_kode = 422
-    kode = "cpr_fundet"
+    status_code = 422
+    code = "cpr_found"
 
-    def __init__(self, antal_fund: int, positioner: list[tuple[int, int]]) -> None:
-        self.antal_fund = antal_fund
-        self.positioner = positioner
+    def __init__(self, finding_count: int, positions: list[tuple[int, int]]) -> None:
+        self.finding_count = finding_count
+        self.positions = positions
         super().__init__(
-            f"Teksten indeholder {antal_fund} mulige CPR-numre og blev ikke sendt videre. "
+            f"Teksten indeholder {finding_count} mulige CPR-numre og blev ikke sendt videre. "
             "Fjern dem og prøv igen."
         )
 
 
-class UnderstoettesIkkeFejl(KleFindFejl):
-    """Filtypen understøttes ikke."""
+class UnsupportedFileTypeError(KleFindError):
+    """The file type is not supported."""
 
-    status_kode = 415
-    kode = "filtype_understoettes_ikke"
-
-
-class ForStorFejl(KleFindFejl):
-    """Filen eller teksten overskrider den tilladte størrelse."""
-
-    status_kode = 413
-    kode = "for_stor"
+    status_code = 415
+    code = "unsupported_file_type"
 
 
-class IndlaesningIGangFejl(KleFindFejl):
-    """En KLE-indlæsning kører allerede."""
+class TooLargeError(KleFindError):
+    """The file or the text exceeds the allowed size."""
 
-    status_kode = 409
-    kode = "indlaesning_i_gang"
+    status_code = 413
+    code = "too_large"
+
+
+class UnreadableDocumentError(KleFindError):
+    """The file has the right type but its content cannot be read."""
+
+    status_code = 422
+    code = "unreadable_document"
+
+
+class LoadInProgressError(KleFindError):
+    """A KLE load is already running."""
+
+    status_code = 409
+    code = "load_in_progress"

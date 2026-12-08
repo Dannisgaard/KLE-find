@@ -1,4 +1,4 @@
-"""FastAPI-applikationen for KLE-Find."""
+"""FastAPI application for KLE-Find. Serves the REST API and the MCP server at /mcp."""
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -8,53 +8,64 @@ from fastapi.responses import JSONResponse
 
 from app.core.config import get_settings
 from app.core.database import engine
-from app.core.exceptions import KleFindFejl
+from app.core.exceptions import KleFindError
+from app.mcp_server import mcp
+from app.routes import admin, kle, search, suggestions
+
+mcp_app = mcp.http_app(path="/")
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """Lukker databaseforbindelser pænt ned ved nedlukning."""
-    yield
+    """Starts the MCP session manager and closes the database connections on shutdown."""
+    async with mcp_app.router.lifespan_context(app):
+        yield
     await engine.dispose()
 
 
 app = FastAPI(
     title="KLE-Find",
     description=(
-        "Finder korrekte KLE-numre ud fra tekst eller et uploadet dokument. "
-        "Eksponeres både som REST-API og som MCP-server."
+        "Finds the correct KLE numbers from text or an uploaded document. "
+        "Exposed as both a REST API and an MCP server."
     ),
     version="0.1.0",
     lifespan=lifespan,
 )
 
-
-@app.exception_handler(KleFindFejl)
-async def haandter_domaenefejl(request: Request, exc: KleFindFejl) -> JSONResponse:
-    """Oversætter domænefejl til et ensartet JSON-fejlsvar."""
-    indhold: dict[str, object] = {"kode": exc.kode, "besked": str(exc)}
-
-    # CPR-fund rapporteres med antal og positioner, aldrig med numrene selv.
-    antal_fund = getattr(exc, "antal_fund", None)
-    if antal_fund is not None:
-        indhold["antal_fund"] = antal_fund
-        indhold["positioner"] = getattr(exc, "positioner", [])
-
-    return JSONResponse(status_code=exc.status_kode, content=indhold)
+app.include_router(kle.router)
+app.include_router(search.router)
+app.include_router(suggestions.router)
+app.include_router(admin.router)
+app.mount("/mcp", mcp_app)
 
 
-@app.get("/health", tags=["drift"])
+@app.exception_handler(KleFindError)
+async def handle_domain_error(request: Request, exc: KleFindError) -> JSONResponse:
+    """Translates domain errors into one consistent JSON error response."""
+    content: dict[str, object] = {"code": exc.code, "message": str(exc)}
+
+    # CPR findings are reported with a count and positions, never with the numbers themselves.
+    finding_count = getattr(exc, "finding_count", None)
+    if finding_count is not None:
+        content["finding_count"] = finding_count
+        content["positions"] = getattr(exc, "positions", [])
+
+    return JSONResponse(status_code=exc.status_code, content=content)
+
+
+@app.get("/health", tags=["operations"])
 async def health() -> dict[str, str]:
-    """Simpelt liveness-tjek."""
+    """Simple liveness check."""
     return {"status": "ok"}
 
 
-@app.get("/", tags=["drift"])
-async def rod() -> dict[str, str]:
+@app.get("/", tags=["operations"])
+async def root() -> dict[str, str]:
     settings = get_settings()
     return {
-        "navn": "KLE-Find",
+        "name": "KLE-Find",
         "version": "0.1.0",
         "model": settings.openai_model,
-        "dokumentation": "/docs",
+        "documentation": "/docs",
     }

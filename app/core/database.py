@@ -1,4 +1,4 @@
-"""Async engine, sessionfabrik og FastAPI-dependency."""
+"""Async engine, session factory and FastAPI dependency."""
 
 from collections.abc import AsyncIterator
 
@@ -14,7 +14,7 @@ from app.core.config import get_settings
 
 
 class Base(DeclarativeBase):
-    """Fælles baseklasse for alle SQLAlchemy-modeller."""
+    """Shared base class for all SQLAlchemy models."""
 
 
 _settings = get_settings()
@@ -25,14 +25,14 @@ engine: AsyncEngine = create_async_engine(
     pool_pre_ping=True,
 )
 
-SessionFabrik: async_sessionmaker[AsyncSession] = async_sessionmaker(
+session_factory: async_sessionmaker[AsyncSession] = async_sessionmaker(
     engine,
     expire_on_commit=False,
     autoflush=False,
 )
 
 
-async def hent_session() -> AsyncIterator[AsyncSession]:
-    """FastAPI-dependency der giver en session pr. forespørgsel."""
-    async with SessionFabrik() as session:
+async def get_session() -> AsyncIterator[AsyncSession]:
+    """FastAPI dependency that gives each request its own session."""
+    async with session_factory() as session:
         yield session

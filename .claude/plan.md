@@ -219,7 +219,7 @@ Samlet score er en vægtet sum; top 40 returneres med `niveau`, `nummer`, `titel
 
 De 40 kandidater og den **CPR-tjekkede** tekst sendes til `gpt-6-luna`, som returnerer struktureret output: de X bedste numre med begrundelse og en sikkerhedsvurdering. Prompten instruerer modellen i kun at vælge blandt de leverede kandidater — den må ikke opfinde numre, og svaret valideres mod kandidatlisten, før det returneres.
 
-**Nedfald:** ved timeout, netværksfejl (herunder Umbrella-blokeringen) eller ugyldigt svar returneres den leksikalske rangering med `omrangeret: false` i svaret. Tjenesten er altså aldrig afhængig af at LLM'en svarer.
+**Nedfald:** ved timeout, netværksfejl eller ugyldigt svar returneres den leksikalske rangering med `omrangeret: false` i svaret. Tjenesten er altså aldrig afhængig af at LLM'en svarer.
 
 ---
 
@@ -314,3 +314,30 @@ curl -X POST localhost:8000/api/v1/forslag/dokument -F "fil=@test.docx"
 CPR-afvisningen verificeres med et opdigtet nummer i `tekst` → 422 uden nummeret i svaret.
 
 MCP: tilføj `http://localhost:8000/mcp` som server i Claude Code og bekræft, at de otte tools svarer.
+
+---
+
+## Status: implementeret (trin 1–10)
+
+Kode, tabeller og endpoints er engelske. Brugerrettede fejlbeskeder er stadig på dansk.
+
+| Plan | Implementeret |
+|---|---|
+| `/api/v1/forslag/tekst` | `POST /api/v1/suggestions/text` |
+| `/api/v1/soeg` | `GET /api/v1/search` |
+| `/api/v1/emner/{nr}` | `GET /api/v1/topics/{number}` |
+| `/api/v1/grupper`, `/hovedgrupper`, `/facetter`, `/facetkategorier` | `/api/v1/groups/{number}`, `/main-groups/{number}`, `/facets/{number}`, `/facet-categories` |
+| `forslag.py`, `soegning.py`, `kle_opslag.py` | `suggestions.py`, `search.py`, `kle_lookup.py` (+ `kle_parser.py`) |
+| `POST /api/v1/forslag/dokument` | `POST /api/v1/suggestions/document` (multipart, `.docx` `.pdf` `.txt` `.md`) |
+| `POST /api/v1/admin/opdater-kle`, `GET /api/v1/admin/status` | `POST /api/v1/admin/update-kle?force=`, `GET /api/v1/admin/status` (202 i baggrunden) |
+| MCP-tools `soeg_kle`, `foreslaa_kle`, `hent_emne`, … | `search_kle`, `suggest_kle`, `get_topic`, `get_group`, `get_main_group`, `get_facet`, `list_facet_categories`, `update_kle_data` |
+
+Afvigelser:
+- **Stikord: 21.548**, ikke 20.863. Planen udelader `HandlingsfacetStikord` (685 stk.), og de indlæses nu.
+- **Filtre** ligger i én tabel `kle_filter` med nullable FK til hovedgruppe, gruppe og emne.
+- **Stikord** har én tabel `keyword` med `level` og nullable FK. `topic_facet` er emnets stikord inden for en facet.
+- **JSON-felter** er engelske: `code`, `message`, `finding_count`, `positions`. Svar fra forslag: `suggestions`, `reranked`, `source` (`llm` | `lexical`).
+- **Søgning** kombinerer indholdsord med OR, så en sætning ikke kræver, at alle ord findes i ét emne.
+- **MCP-URL:** `http://localhost:8000/mcp/` med skråstreg. `/mcp` giver en 307-redirect.
+- **Versionstjek:** Læser kun `UdgivelsesDato` først. Er den uændret, springes indlæsningen over. `force=true` tvinger den igennem.
+- **Ikke implementeret:** LLM'ens "sikkerhedsvurdering" fra planen. Admin- og MCP-opdateringen har ingen login. Det bør afklares før drift.
