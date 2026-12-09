@@ -107,6 +107,7 @@ function open(suggestion: Suggestion): void {
           :maxlength="MAX_TEXT_LENGTH"
           placeholder="Indsæt sagens tekst. CPR numre sendes ikke."
         />
+        <small> Denne version bruger en offentlig LLM så indsæt ikke personhenførbare oplysninger  (såsom navne, CPR-numre, adresser eller følsomme data).</small>
       </template>
 
       <template v-else>
@@ -114,6 +115,8 @@ function open(suggestion: Suggestion): void {
         <label class="field-label" for="suggest-file">Dokument (.docx, .pdf, .txt eller .md, højst 10 MB)</label>
         <input id="suggest-file" type="file" :accept="ACCEPTED_TYPES" @change="onFileChange" />
         <p v-if="file" class="muted">{{ file.name }}</p>
+        <br/><br/>
+        <small> Denne version bruger en offentlig LLM så indsæt ikke personhenførbare oplysninger  (såsom navne, CPR-numre, adresser eller følsomme data).</small>
       </template>
 
       <div class="field-row field-row--end">
