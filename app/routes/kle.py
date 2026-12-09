@@ -11,6 +11,7 @@ from app.schemas.kle import (
     FacetOut,
     GroupOut,
     MainGroupOut,
+    MainGroupSummary,
     TopicOut,
 )
 from app.services import kle_lookup
@@ -28,6 +29,11 @@ async def read_topic(number: str, session: SessionDep) -> TopicOut:
 @router.get("/groups/{number}", response_model=GroupOut)
 async def read_group(number: str, session: SessionDep) -> GroupOut:
     return await kle_lookup.get_group(session, number)
+
+
+@router.get("/main-groups", response_model=list[MainGroupSummary])
+async def list_main_groups(session: SessionDep) -> list[MainGroupSummary]:
+    return await kle_lookup.list_main_groups(session)
 
 
 @router.get("/main-groups/{number}", response_model=MainGroupOut)

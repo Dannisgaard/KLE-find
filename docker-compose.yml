@@ -28,14 +28,29 @@ services:
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6-luna}
       CPR_POLICY: ${CPR_POLICY:-reject}
       MAX_FILESIZE_MB: ${MAX_FILESIZE_MB:-10}
+      MCP_SERVER_URL: http://localhost:8000/mcp/
     ports:
       - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
     # Migrations first. Then load KLE data if it is missing. A seed failure is
     # reported but does not stop the API from starting.
     command: >
       sh -c "alembic upgrade head &&
              (python -m app.seed || echo 'KLE seed failed, API starts without data') ;
              uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  web:
+    build: ./web
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8080:80"
 
 volumes:
   kle-data:

@@ -24,13 +24,14 @@ async def _call(name: str, arguments: dict) -> object:  # type: ignore[type-arg]
     return content["result"] if set(content) == {"result"} else content
 
 
-async def test_all_eight_tools_are_registered() -> None:
+async def test_all_tools_are_registered() -> None:
     names = {tool.name for tool in await mcp_server.mcp.list_tools()}
 
     assert names == {
         "search_kle",
         "suggest_kle",
         "get_topic",
+        "list_main_groups",
         "get_group",
         "get_main_group",
         "get_facet",

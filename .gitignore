@@ -10,3 +10,6 @@ build/
 dist/
 .coverage
 htmlcov/
+
+# Front-end
+web/node_modules/

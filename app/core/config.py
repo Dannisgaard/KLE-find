@@ -28,6 +28,9 @@ class Settings(BaseSettings):
     kle_base_url: str = "https://api.kle-online.dk"
     kle_fetch_timeout_seconds: float = 120.0
 
+    # MCP client (back-end calls the MCP server over HTTP; the trailing slash avoids a 307)
+    mcp_server_url: str = "http://localhost:8000/mcp/"
+
     # OpenAI / LLM re-ranking
     openai_api_key: str | None = None
     openai_base_url: str | None = None

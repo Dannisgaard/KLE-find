@@ -23,6 +23,7 @@ from app.schemas.kle import (
     GroupOut,
     GroupRef,
     GroupSummary,
+    MainGroupSummary,
     KeywordOut,
     MainGroupOut,
     MainGroupRef,
@@ -115,6 +116,13 @@ async def get_main_group(session: AsyncSession, number: str) -> MainGroupOut:
         ),
         groups=[GroupSummary(number=n, title=t) for n, t in groups.all()],
     )
+
+
+async def list_main_groups(session: AsyncSession) -> list[MainGroupSummary]:
+    main_groups = await session.execute(
+        select(MainGroup.number, MainGroup.title).order_by(MainGroup.number)
+    )
+    return [MainGroupSummary(number=n, title=t) for n, t in main_groups.all()]
 
 
 async def get_facet(session: AsyncSession, number: str) -> FacetOut:

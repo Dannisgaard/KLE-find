@@ -56,6 +56,14 @@ async def get_topic(number: str) -> dict[str, Any]:
 
 
 @mcp.tool
+async def list_main_groups() -> list[dict[str, Any]]:
+    """All main groups with their numbers and titles, e.g. '02' Byggeri."""
+    async with database.session_factory() as session:
+        groups = await kle_lookup.list_main_groups(session)
+    return [group.model_dump(mode="json") for group in groups]
+
+
+@mcp.tool
 async def get_group(number: str) -> dict[str, Any]:
     """Details for one group, e.g. '02.02', with its topics."""
     async with database.session_factory() as session:

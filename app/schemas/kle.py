@@ -78,6 +78,11 @@ class GroupOut(BaseModel):
     topics: list[TopicSummary]
 
 
+class MainGroupSummary(BaseModel):
+    number: str
+    title: str
+
+
 class MainGroupOut(BaseModel):
     number: str
     title: str
