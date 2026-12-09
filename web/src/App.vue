@@ -14,7 +14,7 @@ const tabs = [
   { id: 'suggest', label: 'Forslag' },
   { id: 'search', label: 'Søg' },
   { id: 'browse', label: 'Gennemse' },
-  { id: 'facets', label: 'Facetter' },
+  { id: 'facets', label: 'Handlingsfaceter' },
 ] as const
 
 type TabId = (typeof tabs)[number]['id']

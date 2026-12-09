@@ -24,7 +24,7 @@ onMounted(async () => {
 
 <template>
   <section class="panel" aria-label="Facetter">
-    <h2>Facetter</h2>
+    <h2>Handlingsfaceter</h2>
     <p v-if="loading" class="muted">Henter…</p>
     <p v-if="error" class="error">{{ error }}</p>
     <p v-if="!loading && !error && categories.length === 0" class="muted">Ingen facetter er indlæst. Opdater KLE.</p>
