@@ -9,6 +9,7 @@ from openai import AsyncOpenAI
 from pydantic import BaseModel
 
 from app.services.llm.base import ApprovedText, Candidate, RankedSuggestion
+from app.services.llm_log import track
 
 _SYSTEM_PROMPT = (
     "Du hjælper sagsbehandlere i en dansk kommune med at finde det rette KLE-nummer. "
@@ -58,14 +59,18 @@ class OpenAiProvider:
         text: ApprovedText,
         candidates: list[Candidate],
     ) -> list[RankedSuggestion]:
-        response = await self._client.chat.completions.create(
-            model=self._model,
-            messages=[
-                {"role": "system", "content": _SYSTEM_PROMPT},
-                {"role": "user", "content": _user_message(text, candidates)},
-            ],
-            response_format={"type": "json_object"},
-        )
-        content = response.choices[0].message.content or ""
-        answer = _Answer.model_validate_json(content)
-        return [RankedSuggestion(number=p.number, reasoning=p.reasoning) for p in answer.suggestions]
+        async with track("rerank", self._model) as record:
+            response = await self._client.chat.completions.create(
+                model=self._model,
+                messages=[
+                    {"role": "system", "content": _SYSTEM_PROMPT},
+                    {"role": "user", "content": _user_message(text, candidates)},
+                ],
+                response_format={"type": "json_object"},
+            )
+            record.set_usage(response.usage)
+            content = response.choices[0].message.content or ""
+            answer = _Answer.model_validate_json(content)
+            # Counts only, never the text or the answer.
+            record.detail = f"{len(candidates)} kandidater, valgte {len(answer.suggestions)}"
+            return [RankedSuggestion(number=p.number, reasoning=p.reasoning) for p in answer.suggestions]

@@ -9,6 +9,7 @@ from app.models.kle import (
     SourceReference,
     Topic,
 )
+from app.models.llm_log import LlmCallLog
 from app.models.search import KleVersion, SearchDocument
 
 __all__ = [
@@ -18,6 +19,7 @@ __all__ = [
     "KleFilter",
     "KleGroup",
     "KleVersion",
+    "LlmCallLog",
     "MainGroup",
     "SearchDocument",
     "SourceReference",

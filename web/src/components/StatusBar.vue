@@ -55,6 +55,7 @@ onMounted(refresh)
     <span v-if="message" class="error">{{ message }}</span>
 
     <span class="status-bar__spacer" />
+    <a href="/log" class="status-bar__link">LLM-log</a>
     <button class="btn" :disabled="busy || status?.running" @click="update()">Opdater KLE</button>
   </div>
 </template>

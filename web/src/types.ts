@@ -149,3 +149,30 @@ export interface ChatReply {
   tool_calls: { name: string; ok: boolean }[]
   kle_numbers: string[]
 }
+
+// ---- LLM-log ----
+
+export interface LlmCall {
+  id: number
+  created_at: string
+  kind: 'rerank' | 'chat'
+  model: string
+  duration_ms: number
+  status: 'ok' | 'error'
+  error_type: string | null
+  prompt_tokens: number | null
+  completion_tokens: number | null
+  total_tokens: number | null
+  reasoning_tokens: number | null
+  detail: string
+}
+
+export interface LlmSummary {
+  days: number
+  calls: number
+  errors: number
+  prompt_tokens: number
+  completion_tokens: number
+  total_tokens: number
+  average_duration_ms: number
+}

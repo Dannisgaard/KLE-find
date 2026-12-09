@@ -231,3 +231,19 @@ button, input { font: inherit; }
 
 .site-header__home { display: inline-block; justify-self: start; line-height: 0; }
 .site-header__home:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+/* LLM-log page */
+.log-page { padding: 24px; max-width: 1200px; margin: 0 auto; }
+.log-toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.log-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 8px; }
+.log-tile { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 4px; padding: 12px; display: flex; flex-direction: column; }
+.log-tile__value { font-family: var(--title-font); font-size: 1.6rem; color: var(--accent); }
+.log-tile__label { font-size: 0.85rem; color: var(--muted); }
+.log-table-wrap { overflow-x: auto; margin-top: 12px; }
+.log-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.log-table th, .log-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+.log-table th { background: var(--surface); }
+.log-table .num { text-align: right; }
+.log-row--error td { color: var(--danger); }
+
+.status-bar__link { color: var(--accent); }

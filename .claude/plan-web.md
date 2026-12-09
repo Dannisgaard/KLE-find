@@ -175,6 +175,16 @@ web/
 
 ---
 
+## LLM-log
+
+Siden `/log` (link "LLM-log" i statuslinjen) viser hvert LLM-kald: tidspunkt, type (`rerank` eller `chat`), model, varighed, tokens ind/ud/i alt og status, plus en sum for de seneste 7 dage.
+
+- **Lager:** tabel `llm_call_log` (migration `e7153ab418ff`). Rækker ældre end `LLM_LOG_RETENTION_DAYS` (30) slettes ved skrivning.
+- **Kun metadata.** Ingen sagstekst, prompt eller svar. `detail` er tal eller værktøjsnavne. Verificeret med en markørtekst: den findes ingen steder i tabellen.
+- **Fejl i loggen** sluges, så et LLM-kald aldrig fejler på grund af loggen.
+- **API:** `GET /api/v1/admin/llm-log?limit=` og `GET /api/v1/admin/llm-log/summary?days=`. Ingen login, som på de øvrige admin-ruter.
+- **Ikke med:** pris, endpoint-kilde (fx hvilken knap der udløste kaldet) og filtre.
+
 ## Sådan startes det
 
 ```

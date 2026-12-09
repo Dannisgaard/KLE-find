@@ -11,6 +11,7 @@ from typing import Any
 from openai import NOT_GIVEN, AsyncOpenAI
 
 from app.services.llm.base import ApprovedText, ChatMessage, ChatTurn, ToolCall, ToolSpec
+from app.services.llm_log import track
 
 
 def _content_text(content: ApprovedText | str) -> str:
@@ -69,16 +70,22 @@ class OpenAiChatProvider:
             }
             for tool in tools
         ]
-        response = await self._client.chat.completions.create(
-            model=self._model,
-            messages=[_to_openai(m) for m in messages],
-            tools=tool_defs or NOT_GIVEN,
-            # gpt-6-luna refuses function tools on chat/completions unless reasoning is off.
-            reasoning_effort="none",
-        )
-        message = response.choices[0].message
-        calls = [
-            ToolCall(id=call.id, name=call.function.name, arguments=_parse_arguments(call.function.arguments))
-            for call in (message.tool_calls or [])
-        ]
-        return ChatTurn(text=message.content, tool_calls=calls)
+        async with track("chat", self._model) as record:
+            response = await self._client.chat.completions.create(
+                model=self._model,
+                messages=[_to_openai(m) for m in messages],
+                tools=tool_defs or NOT_GIVEN,
+                # gpt-6-luna refuses function tools on chat/completions unless reasoning is off.
+                reasoning_effort="none",
+            )
+            record.set_usage(response.usage)
+            message = response.choices[0].message
+            calls = [
+                ToolCall(id=call.id, name=call.function.name, arguments=_parse_arguments(call.function.arguments))
+                for call in (message.tool_calls or [])
+            ]
+            # Tool names are shown only when they are our own tools. The model may invent a name.
+            known = {tool.name for tool in tools}
+            names = [c.name if c.name in known else "ukendt værktøj" for c in calls]
+            record.detail = f"{len(messages)} beskeder" + (f", bad om: {', '.join(names)}" if names else ", svar uden værktøj")
+            return ChatTurn(text=message.content, tool_calls=calls)

@@ -37,6 +37,9 @@ class Settings(BaseSettings):
     openai_model: str = "gpt-6-luna"
     openai_timeout_seconds: float = 30.0
     llm_enabled: bool = True
+    # LLM call log: one row per call, metadata only. Older rows are deleted.
+    llm_log_enabled: bool = True
+    llm_log_retention_days: int = 30
     # Chat: how many rounds of tool calls the agent may run before it must answer.
     chat_max_tool_rounds: int = 6
 
