@@ -13,6 +13,7 @@ Pydantic v2 for validation, pytest for tests, docker, docker-compose.
 - All SQL through SQLAlchemy ORM, no raw queries
 - Async by default (async def, await)
 - Type hints on all function signatures
+- All variables must be in English
 
 ## Important
 - app/core/security.py: auth middleware — careful
