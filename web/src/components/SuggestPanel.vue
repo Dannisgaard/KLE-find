@@ -3,9 +3,9 @@ import { computed, ref } from 'vue'
 import { callTool } from '../api/tools'
 import { suggestFromDocument } from '../api/documents'
 import { ApiError } from '../api/http'
-import type { Selection, Suggestion, Suggestions } from '../types'
+import type { ChatContext, DocumentSuggestions, Selection, Suggestion, Suggestions } from '../types'
 
-const emit = defineEmits<{ select: [selection: Selection] }>()
+const emit = defineEmits<{ select: [selection: Selection]; result: [context: ChatContext] }>()
 
 // Same limits as the back-end defaults (MAX_FILESIZE_MB, count 1-25, text 200 000 characters).
 const MAX_FILE_BYTES = 10 * 1024 * 1024
@@ -45,9 +45,21 @@ async function submit(): Promise<void> {
   result.value = null
   try {
     if (mode.value === 'text') {
-      result.value = await callTool<Suggestions>('suggest_kle', { text: text.value, count: count.value })
+      const answer = await callTool<Suggestions>('suggest_kle', { text: text.value, count: count.value })
+      result.value = answer
+      emit('result', {
+        caseText: text.value,
+        sourceLabel: 'Tekst',
+        suggestions: answer.suggestions.map((s) => ({ number: s.number, title: s.title })),
+      })
     } else if (file.value) {
-      result.value = await suggestFromDocument(file.value, count.value)
+      const answer: DocumentSuggestions = await suggestFromDocument(file.value, count.value)
+      result.value = answer
+      emit('result', {
+        caseText: answer.case_text,
+        sourceLabel: file.value.name,
+        suggestions: answer.suggestions.map((s) => ({ number: s.number, title: s.title })),
+      })
     }
   } catch (err) {
     error.value = err instanceof ApiError ? err.message : 'Forslagene kunne ikke hentes'

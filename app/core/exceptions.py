@@ -63,3 +63,13 @@ class LoadInProgressError(KleFindError):
 
     status_code = 409
     code = "load_in_progress"
+
+
+class LlmUnavailableError(KleFindError):
+    """The chat needs the LLM, and it is switched off or has no key."""
+
+    status_code = 503
+    code = "llm_unavailable"
+
+    def __init__(self) -> None:
+        super().__init__("KI-chatten er ikke tilgængelig lige nu. Forslagene virker stadig.")

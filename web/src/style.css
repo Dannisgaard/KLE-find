@@ -189,3 +189,37 @@ button, input { font: inherit; }
 .suggestion__title { font-weight: 600; }
 .suggestion__reasoning { margin: 8px 0 0; }
 .suggestion__meta { margin: 6px 0 0; font-size: 0.85rem; color: var(--muted); }
+
+/* Chat box, bottom right */
+.chat-box {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: min(420px, calc(100vw - 48px));
+  max-height: 72vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  z-index: 10;
+}
+.chat-box--closed { max-height: none; }
+.chat-box__head { display: flex; align-items: center; justify-content: space-between; background: var(--header-bg); color: #fff; border-radius: 8px 8px 0 0; }
+.chat-box__title { flex: 1; padding: 10px 14px; border: 0; background: none; color: #fff; font-weight: 600; text-align: left; cursor: pointer; }
+.chat-box__toggle { padding: 6px 12px; border: 0; background: none; color: #fff; font-size: 1.2rem; cursor: pointer; }
+.chat-box__body { display: flex; flex-direction: column; min-height: 0; padding: 12px; gap: 8px; }
+.chat-box__log { overflow-y: auto; min-height: 120px; max-height: 48vh; display: flex; flex-direction: column; gap: 10px; }
+.chat-box__context { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 8px; }
+.chat-box__label { margin: 0 0 4px; font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.chat-box__case { margin: 0 0 8px; max-height: 120px; overflow-y: auto; white-space: pre-wrap; font: inherit; font-size: 0.9rem; }
+.chat-box__message { padding: 8px 10px; border-radius: 6px; max-width: 92%; }
+.chat-box__message--user { align-self: flex-end; background: var(--nav-bg); }
+.chat-box__message--assistant { align-self: flex-start; background: var(--hover); }
+.chat-box__text { margin: 0; white-space: pre-wrap; }
+.chat-box__tools { margin: 4px 0 0; font-size: 0.8rem; }
+.chat-box__form { display: flex; gap: 8px; align-items: flex-end; }
+.chat-box__form .input { resize: none; }
+.chip-button { border: 0; background: none; padding: 0; color: inherit; cursor: pointer; font: inherit; }
+.chip-button:hover { text-decoration: underline; }

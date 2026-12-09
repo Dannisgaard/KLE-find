@@ -103,6 +103,11 @@ async def _to_output(session: AsyncSession, hit: SearchHit, reasoning: str | Non
     )
 
 
+def approved_case_text(text: str, settings: Settings) -> str:
+    """The text as the LLM sees it: with CPR numbers masked under the mask policy."""
+    return approve_text(text, settings.cpr_policy).text
+
+
 @lru_cache
 def _openai_provider() -> OpenAiProvider:
     settings = get_settings()

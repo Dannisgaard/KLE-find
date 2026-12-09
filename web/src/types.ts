@@ -122,3 +122,30 @@ export interface Suggestions {
   reranked: boolean
   source: 'llm' | 'lexical'
 }
+
+// ---- Step 6: chat ----
+
+/** Suggestions from a document also carry the approved text of the document. */
+export interface DocumentSuggestions extends Suggestions {
+  case_text: string
+}
+
+/** The case the chat is about: what the user typed or uploaded, and the suggestions shown. */
+export interface ChatContext {
+  caseText: string
+  sourceLabel: string
+  suggestions: { number: string; title: string }[]
+}
+
+export interface ChatMessage {
+  role: 'user' | 'assistant'
+  content: string
+  toolCalls?: { name: string; ok: boolean }[]
+  kleNumbers?: string[]
+}
+
+export interface ChatReply {
+  reply: string
+  tool_calls: { name: string; ok: boolean }[]
+  kle_numbers: string[]
+}

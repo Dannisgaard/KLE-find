@@ -28,3 +28,9 @@ class SuggestionsOut(BaseModel):
     # True when the LLM ranked the candidates. False means the lexical ranking was used.
     reranked: bool
     source: Literal["llm", "lexical"]
+
+
+class DocumentSuggestionsOut(SuggestionsOut):
+    """Suggestions from an uploaded document. case_text is the approved text, so the chat can show it."""
+
+    case_text: str

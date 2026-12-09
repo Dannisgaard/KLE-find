@@ -37,6 +37,8 @@ class Settings(BaseSettings):
     openai_model: str = "gpt-6-luna"
     openai_timeout_seconds: float = 30.0
     llm_enabled: bool = True
+    # Chat: how many rounds of tool calls the agent may run before it must answer.
+    chat_max_tool_rounds: int = 6
 
     # CPR protection
     cpr_policy: CprPolicy = CprPolicy.REJECT

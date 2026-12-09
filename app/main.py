@@ -10,7 +10,7 @@ from app.core.config import get_settings
 from app.core.database import engine
 from app.core.exceptions import KleFindError
 from app.mcp_server import mcp
-from app.routes import admin, kle, search, suggestions, tools
+from app.routes import admin, chat, kle, search, suggestions, tools
 
 mcp_app = mcp.http_app(path="/")
 
@@ -38,6 +38,7 @@ app.include_router(search.router)
 app.include_router(suggestions.router)
 app.include_router(admin.router)
 app.include_router(tools.router)
+app.include_router(chat.router)
 app.mount("/mcp", mcp_app)
 
 

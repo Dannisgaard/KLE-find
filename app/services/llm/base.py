@@ -6,8 +6,9 @@ constructor raises TypeError. This makes it impossible to send unchecked text to
 a provider, whether the call comes from a route, an MCP tool or future code.
 """
 
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Any, Literal, Protocol
 
 # Private key. Only app.services.cpr imports it. Do not import it anywhere else.
 _APPROVAL_KEY = object()
@@ -57,4 +58,51 @@ class LlmProvider(Protocol):
         candidates: list[Candidate],
     ) -> list[RankedSuggestion]:
         """Picks the best candidates. May only return numbers from the candidate list."""
+        ...
+
+
+# ---- Chat ----
+#
+# Chat content follows the same rule as ApprovedText. User and system content must be
+# ApprovedText. Assistant and tool messages are plain str: they are our own output.
+# The chat service approves the history the browser sends back, so it cannot skip the check.
+
+
+@dataclass(frozen=True)
+class ToolCall:
+    """A tool the LLM asks to call. The arguments are a dict; the id links the result back."""
+
+    id: str
+    name: str
+    arguments: dict[str, Any]
+
+
+@dataclass(frozen=True)
+class ToolSpec:
+    """A tool the LLM may call, taken from the MCP server."""
+
+    name: str
+    description: str
+    input_schema: dict[str, Any]
+
+
+@dataclass(frozen=True)
+class ChatMessage:
+    role: Literal["system", "user", "assistant", "tool"]
+    content: ApprovedText | str
+    tool_call_id: str | None = None
+    tool_calls: tuple[ToolCall, ...] = ()
+
+
+@dataclass(frozen=True)
+class ChatTurn:
+    """One answer from the LLM: either text, or tool calls that must be run first."""
+
+    text: str | None
+    tool_calls: list[ToolCall]
+
+
+class ChatProvider(Protocol):
+    async def complete(self, messages: Sequence[ChatMessage], tools: Sequence[ToolSpec]) -> ChatTurn:
+        """Returns the next step of the conversation."""
         ...
