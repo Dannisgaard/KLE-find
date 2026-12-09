@@ -73,6 +73,8 @@ class OpenAiChatProvider:
             model=self._model,
             messages=[_to_openai(m) for m in messages],
             tools=tool_defs or NOT_GIVEN,
+            # gpt-6-luna refuses function tools on chat/completions unless reasoning is off.
+            reasoning_effort="none",
         )
         message = response.choices[0].message
         calls = [
