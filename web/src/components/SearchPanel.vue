@@ -37,7 +37,8 @@ async function search(): Promise<void> {
     </form>
 
     <p v-if="error" class="error">{{ error }}</p>
-    <p v-else-if="searched && hits.length === 0" class="muted">Ingen resultater</p>
+    <p v-else-if="!searched" class="muted">Søg på et ord eller en sætning. Søgningen finder emner ud fra indholdsord.</p>
+    <p v-else-if="hits.length === 0" class="muted">Ingen resultater. Prøv andre ord.</p>
 
     <ul v-if="hits.length" class="list-group">
       <li v-for="hit in hits" :key="`${hit.level}-${hit.number}`" class="list-group__item">

@@ -169,9 +169,24 @@ web/
 | 4 | Søg, Gennemse, Facetter, detaljepanel | Færdig, typetjekket og bygget. Ikke klikket igennem i browser |
 | 5 | Forslag, tekst og dokument | Færdig, testet live via proxy. Ikke klikket igennem i browser |
 | 6 | Chatboks med sag og forslag | Færdig, backend testet. Frontend typetjekket. Ikke klikket igennem i browser |
-| 7 | Fejlvisning, tomme tilstande, afslutning | Ikke startet |
+| 7 | Fejlvisning, tomme tilstande, afslutning | Færdig. Vue-build og backend-tests i Docker er grønne. Ikke klikket igennem i browser |
 
 **Commit:** `cfaf90f` dækker trin 1–5 og de dele af trin 6, der var klar dengang. Chat-arbejdet er ikke committet endnu.
+
+---
+
+## Sådan startes det
+
+```
+docker compose up --build        # db, api og web. Første start henter KLE-data (kan tage et par minutter)
+```
+
+- Siden: http://localhost:8080
+- API og MCP: http://localhost:8000 (`/docs`, `/mcp/`)
+- Tests: `docker compose run --rm -e TEST_DATABASE_URL=... api pytest -q` (testdatabasen `kle_test`)
+- Ændrer du `.env`, skal containeren genskabes: `docker compose up -d --force-recreate api`. En almindelig `restart` læser ikke de nye værdier.
+
+**Fejlvisning:** Domænefejl og MCP-fejl viser serverens danske besked. Nginx-fejl (413, 502–504) og uventede fejl får en forståelig besked. Tomme lister har en tekst.
 
 ---
 
@@ -180,5 +195,5 @@ web/
 - **OpenAI:** Netværket kan være spærret. `.env` indeholder en OpenAI-nøgle, og API'et forsøger derfor at kalde OpenAI. Det gav 404 under test, og så bruges ordrangering for forslag, og chatten svarer med 503. Når IT åbner netværket, eller modellen er rigtig, skal det tjekkes igen.
 - **Intet login.** Opdater KLE og Tving er synlige for alle, ligesom admin-routes i dag. Det bør afklares før drift.
 - **Databehandleraftale.** Sagstekst og chat sendes til OpenAI, ligesom forslagene. Samme forudsætning gælder.
-- **Chatten er ikke klikket igennem i browser.** Det skal gøres, før den tages i brug.
+- **Siden er ikke klikket igennem i browser.** Det skal gøres, før den tages i brug.
 - **Omkostning og tid.** Et chatsvar kan give op til 6 LLM-kald. Nginx' timeout er 120 s.

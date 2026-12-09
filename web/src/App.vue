@@ -11,10 +11,10 @@ import type { ChatContext, Selection } from './types'
 
 // One page. The tabs switch the left column; the detail panel always shows the selected element.
 const tabs = [
-  { id: 'search', label: 'Søg', ready: true },
-  { id: 'suggest', label: 'Forslag', ready: true },
-  { id: 'browse', label: 'Gennemse', ready: true },
-  { id: 'facets', label: 'Facetter', ready: true },
+  { id: 'search', label: 'Søg' },
+  { id: 'suggest', label: 'Forslag' },
+  { id: 'browse', label: 'Gennemse' },
+  { id: 'facets', label: 'Facetter' },
 ] as const
 
 type TabId = (typeof tabs)[number]['id']
@@ -57,10 +57,7 @@ const logoUrl = '/logo.svg'
       <SearchPanel v-if="activeTab === 'search'" @select="selection = $event" />
       <BrowsePanel v-else-if="activeTab === 'browse'" @select="selection = $event" />
       <FacetPanel v-else-if="activeTab === 'facets'" @select="selection = $event" />
-      <SuggestPanel v-else-if="activeTab === 'suggest'" @select="selection = $event" @result="chatContext = $event" />
-      <section v-else class="panel">
-        <p class="muted">Kommer i et senere trin.</p>
-      </section>
+      <SuggestPanel v-else @select="selection = $event" @result="chatContext = $event" />
     </div>
     <KleDetail :selection="selection" @select="selection = $event" />
   </main>

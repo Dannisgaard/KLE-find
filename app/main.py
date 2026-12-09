@@ -56,6 +56,15 @@ async def handle_domain_error(request: Request, exc: KleFindError) -> JSONRespon
     return JSONResponse(status_code=exc.status_code, content=content)
 
 
+@app.exception_handler(Exception)
+async def handle_unexpected_error(request: Request, exc: Exception) -> JSONResponse:
+    """Last resort. The client gets one JSON shape and no internal details. The traceback is in the log."""
+    return JSONResponse(
+        status_code=500,
+        content={"code": "internal_error", "message": "Der opstod en fejl på serveren. Prøv igen."},
+    )
+
+
 @app.get("/health", tags=["operations"])
 async def health() -> dict[str, str]:
     """Simple liveness check."""

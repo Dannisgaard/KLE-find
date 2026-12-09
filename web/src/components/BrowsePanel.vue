@@ -88,6 +88,7 @@ onMounted(loadMainGroups)
     </div>
     <p v-if="loading" class="muted">Henter…</p>
     <p v-if="error" class="error">{{ error }}</p>
+    <p v-if="!loading && !error && items.length === 0" class="muted">Ingen elementer her</p>
     <ul v-if="items.length" class="list-group">
       <li v-for="item in items" :key="item.number" class="list-group__item">
         <button class="list-group__button" @click="open(item)">

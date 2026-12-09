@@ -27,6 +27,7 @@ onMounted(async () => {
     <h2>Facetter</h2>
     <p v-if="loading" class="muted">Henter…</p>
     <p v-if="error" class="error">{{ error }}</p>
+    <p v-if="!loading && !error && categories.length === 0" class="muted">Ingen facetter er indlæst. Opdater KLE.</p>
     <div v-for="category in categories" :key="category.number" class="facet-category">
       <h3>{{ category.number }} {{ category.title }}</h3>
       <ul class="list-group">

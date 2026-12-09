@@ -24,8 +24,18 @@ export async function request<T>(path: string, init: RequestInit = {}): Promise<
   }
 
   if (!response.ok) {
-    const body = (await response.json().catch(() => ({}))) as { code?: string; message?: string }
-    throw new ApiError(body.code ?? 'http_error', body.message ?? `Fejl ${response.status}`, response.status)
+    const body = (await response.json().catch(() => null)) as { code?: string; message?: string } | null
+    if (body?.code && body.message) {
+      throw new ApiError(body.code, body.message, response.status)
+    }
+    // Not JSON: the error comes from nginx, or the server is down. Use a message a caseworker can act on.
+    throw new ApiError('http_error', messageForStatus(response.status), response.status)
   }
   return (await response.json()) as T
+}
+
+function messageForStatus(status: number): string {
+  if (status === 413) return 'Filen er for stor. Højst 10 MB.'
+  if (status === 502 || status === 503 || status === 504) return 'Serveren svarer ikke. Prøv igen om lidt.'
+  return `Der opstod en fejl (${status})`
 }
