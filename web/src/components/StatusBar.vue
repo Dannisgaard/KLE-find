@@ -20,11 +20,11 @@ async function refresh(): Promise<void> {
   }
 }
 
-async function update(force: boolean): Promise<void> {
+async function update(): Promise<void> {
   busy.value = true
   message.value = ''
   try {
-    await startUpdate(force)
+    await startUpdate()
     await refresh()
   } catch (error) {
     message.value = error instanceof ApiError ? error.message : 'Opdateringen kunne ikke startes'
@@ -55,9 +55,6 @@ onMounted(refresh)
     <span v-if="message" class="error">{{ message }}</span>
 
     <span class="status-bar__spacer" />
-    <button class="btn" :disabled="busy || status?.running" @click="update(false)">Opdater KLE</button>
-    <button class="btn" :disabled="busy || status?.running" title="Indlæs også ved uændret udgave" @click="update(true)">
-      Opdater
-    </button>
+    <button class="btn" :disabled="busy || status?.running" @click="update()">Opdater KLE</button>
   </div>
 </template>

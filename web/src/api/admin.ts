@@ -5,7 +5,7 @@ export function getUpdateStatus(): Promise<UpdateStatus> {
   return request<UpdateStatus>('/api/v1/admin/status')
 }
 
-/** Starts a KLE load in the background. Use force to load even when the edition is unchanged. */
-export function startUpdate(force: boolean): Promise<UpdateStarted> {
-  return request<UpdateStarted>(`/api/v1/admin/update-kle?force=${force}`, { method: 'POST' })
+/** Starts a KLE load in the background. It always fetches the newest edition from the source. */
+export function startUpdate(): Promise<UpdateStarted> {
+  return request<UpdateStarted>('/api/v1/admin/update-kle?force=true', { method: 'POST' })
 }

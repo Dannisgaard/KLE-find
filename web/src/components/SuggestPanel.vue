@@ -98,18 +98,19 @@ function open(suggestion: Suggestion): void {
 
     <form @submit.prevent="submit">
       <template v-if="mode === 'text'">
-        <label class="field-label" for="suggest-text">Sagens tekst</label>
+        <label class="field-label" for="suggest-text">Sagens tekst, indsæt tekst her og få forslag til KLE emne nummer</label>
         <textarea
           id="suggest-text"
           v-model="text"
           class="input textarea"
-          rows="8"
+          rows="10"
           :maxlength="MAX_TEXT_LENGTH"
-          placeholder="Indsæt sagens tekst. Personnumre sendes ikke."
+          placeholder="Indsæt sagens tekst. CPR numre sendes ikke."
         />
       </template>
 
       <template v-else>
+        <p><b>Upload dit dokument her og få forslag til KLE emne nummer</b></p>
         <label class="field-label" for="suggest-file">Dokument (.docx, .pdf, .txt eller .md, højst 10 MB)</label>
         <input id="suggest-file" type="file" :accept="ACCEPTED_TYPES" @change="onFileChange" />
         <p v-if="file" class="muted">{{ file.name }}</p>

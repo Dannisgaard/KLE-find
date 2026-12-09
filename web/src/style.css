@@ -223,3 +223,11 @@ button, input { font: inherit; }
 .chat-box__form .input { resize: none; }
 .chip-button { border: 0; background: none; padding: 0; color: inherit; cursor: pointer; font: inherit; }
 .chip-button:hover { text-decoration: underline; }
+
+/* Detail panel without a selection: greyed out, so the empty state is clearly not content. */
+.panel--dimmed { background: #eceef1; border-color: #d3d7dc; color: #9aa0a6; }
+.panel--dimmed h2 { color: #9aa0a6; }
+.panel--dimmed .muted { color: #9aa0a6; }
+
+.site-header__home { display: inline-block; justify-self: start; line-height: 0; }
+.site-header__home:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }

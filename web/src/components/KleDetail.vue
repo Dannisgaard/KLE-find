@@ -61,7 +61,7 @@ function open(kind: Selection['kind'], ref: NamedRef): void {
 </script>
 
 <template>
-  <section class="panel detail" aria-label="Detaljer">
+  <section class="panel detail" :class="{ 'panel--dimmed': !selection }" aria-label="Detaljer">
     <h2>Detaljer</h2>
     <p v-if="!selection" class="muted">Vælg et KLE-nummer for at se detaljerne</p>
     <p v-else-if="loading" class="muted">Henter…</p>
